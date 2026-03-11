@@ -1,0 +1,230 @@
+# 1. TOOL STACK
+
+*Set these up before running research on any keyword.*
+
+---
+
+## Free Tools (Start Here)
+
+| Tool | What It Does | URL |
+| --- | --- | --- |
+| **ASOMobile** | 16 free ASO tools — Text Analyzer scans competitor descriptions for keyword density, top keyword checker, competitor metadata scraper | asomobile.net/free-tools |
+| **ASOTools** | Keyword Difficulty (KD) score 0–100, search volume estimates, competitor keyword extraction | asotools.io |
+| **Asolytics** | Live search rank simulator, keyword position tracker, competitor metadata scraper | asolytics.pro |
+| **Keyword Tool** | Google Play + App Store keyword suggestions pulled from autocomplete data | keywordtool.io/play-store |
+| **Appark** (Chrome Extension) | Shows download estimates, keyword difficulty, and revenue data directly on Play Store listing pages | Chrome Web Store |
+
+## Paid Tools (When Scaling)
+
+| Tool | Best For | Price |
+| --- | --- | --- |
+| **AppTweak** | Most complete solo dev tool — keyword difficulty, KEI score, competitor spy, Apple Search Ads data | From $79/month |
+| **AppFollow** | Keyword difficulty + review management + sentiment tracking in one dashboard | From $139/month |
+| **Sensor Tower** | Market-level download and revenue estimates across categories | Enterprise pricing |
+| **MobileAction** | Apple Search Ads keyword bidding data + organic rank tracking | From $69/month |
+
+> **Recommended free stack:** ASOMobile + ASOTools + Appark Chrome Extension
+**Recommended paid stack:** AppTweak ($79/month) — best ROI for a solo developer
+> 
+
+---
+
+---
+
+# 2. THE 7-STEP KEYWORD RESEARCH PROCESS
+
+*Run every step in order for every new App Gap candidate.*
+
+---
+
+## STEP 1 — Manual Store Search (5 minutes)
+
+Search `[brand name] app` on both stores. Screenshot the top 5 results. Record these four signals:
+
+- Does an official brand app exist? → **YES = disqualify immediately, move on**
+- How many results appear? → 0 results = perfect vacuum
+- What is the average star rating of the top 3 results?
+- How many reviews does the #1 ranking result have?
+
+**Signal interpretation:**
+
+| Signal | What It Means |
+| --- | --- |
+| ✅ Zero results for brand keyword | Perfect vacuum — no one is targeting this yet |
+| ✅ Results exist but rated under 3.5 stars | Win on product quality alone |
+| ✅ Top result has under 500 reviews | Very winnable position |
+| ⚠️ Top result has 500–5,000 reviews | Winnable with strong ASO + a few months |
+| 🔴 Top result has 5,000+ reviews | Hard to beat organically — needs paid ads from day one |
+| 🔴 Official brand app exists | Gap is closed. Move to next idea. |
+
+---
+
+## STEP 2 — Check Keyword Difficulty Score
+
+Use **ASOTools** or **ASOMobile** to look up the brand name as a keyword.
+
+**What to pull:**
+
+`Keyword:  [brand name + "app"]
+→ Search Volume / Popularity Score   (0–100)
+→ Keyword Difficulty (KD) Score      (0–100)
+→ Number of apps currently ranking   (raw count)
+→ Average reviews of top 3 results   (estimate)`
+
+**Scoring the opportunity:**
+
+| KD Score | Competition Level | Action |
+| --- | --- | --- |
+| 0–20 | 🟢 Nobody targeting this | Instant win. Build and publish now. |
+| 21–40 | 🟢 Very low competition | High confidence. Strong opportunity. |
+| 41–60 | 🟡 Moderate competition | Winnable with solid ASO + 3–6 months of reviews |
+| 61–80 | 🟠 Hard | Needs paid Apple Search Ads to break in |
+| 81–100 | 🔴 Dominated | Avoid unless you have 10K+ reviews to compete |
+
+> **Sweet spot:** KD under 40 + search volume above 20. That's your target zone.
+> 
+
+---
+
+## STEP 3 — Keyword in Title Check
+
+This is the single fastest signal for winnability. Check the top 3 ranking apps:
+
+**Is the brand keyword in their app title?**
+
+- **NO** → They're ranking by accident. You beat them instantly by putting the exact keyword in your title. This alone can make you #1 within days.
+- **YES** → They've intentionally optimized for it. Harder but still possible if their review count is low.
+
+**How to check fast:** Search the brand keyword on the App Store. Look at the first word(s) of each result's title. If none of them start with or include the brand name — the keyword is completely undefended in titles.
+
+---
+
+## STEP 4 — Keyword in Description Check
+
+Use **ASOMobile Text Analyzer:**
+
+1. Open the top competitor's App Store / Play Store listing
+2. Copy their full description text
+3. Paste into ASOMobile Text Analyzer
+4. See every keyword and how many times it appears
+
+**What to look for:**
+
+- Keyword appears **0 times** → They're not even trying. You dominate by including it 2–3 times naturally.
+- Keyword appears **1–2 times** → Light optimization. Your title inclusion will still outrank them.
+- Keyword appears **3+ times** → Intentional optimization. Win by combining title inclusion + better product quality.
+
+**Full decision matrix:**
+
+| Keyword in Title | Keyword in Description | Competitor Reviews | Your Move |
+| --- | --- | --- | --- |
+| ❌ No | ❌ No | Under 500 | 🟢 Build immediately. Rank #1 in days. |
+| ❌ No | ✅ Yes | Under 500 | 🟢 Still winnable. Put keyword in your title and you outrank them. |
+| ✅ Yes | ✅ Yes | Under 500 | 🟡 Winnable. Takes 4–8 weeks with consistent review collection. |
+| ✅ Yes | ✅ Yes | 500–2K | 🟠 Hard. Need early aggressive review push + paid Apple Search Ads. |
+| ✅ Yes | ✅ Yes | 2K+ | 🔴 Avoid this keyword. Find adjacent or long-tail terms instead. |
+
+---
+
+## STEP 5 — Review Count & Rating Assessment
+
+**Review count → your realistic timeline to #1:**
+
+| Competitor Reviews | Path to #1 |
+| --- | --- |
+| Under 100 | You can rank #1 in days with just 10–20 reviews |
+| 100–500 | Get 50+ reviews in first 2 weeks. You'll overtake. |
+| 500–2,000 | 2–4 months + aggressive early review campaigns |
+| 2,000–10,000 | Difficult without paid traffic. Reconsider the keyword. |
+| 10,000+ | Do not compete on this keyword organically. |
+
+**Rating check:**
+
+- Under 3.5 stars → Win on product quality alone, regardless of review count
+- 3.5–4.2 stars → Need a meaningfully better product to win
+- Above 4.5 stars → They have a loyal user base. You need a product or pricing edge.
+
+**Recency check:**
+
+- Last update 6+ months ago → Abandoned app. It will naturally lose ranking. Yours will rise as theirs falls.
+- Last update within 3 months → Active competitor. Build a genuinely better product.
+
+---
+
+## STEP 6 — Naming Formula
+
+Once the keyword is confirmed winnable, craft your title:
+
+`FORMULA:  [Utility Word]  +  [Brand Keyword]  +  [Category Word]`
+
+**Worked examples:**
+
+| Target Brand | App Title to Use |
+| --- | --- |
+| `namelix` | `Name Generator for Namelix Users` |
+| `tinywow` | `TinyWow Tools — PDF & Files` |
+| `remove bg` | `Background Eraser — Remove BG` |
+| `civitai` | `Civit AI — Model Browser & Generator` |
+| `numbeo` | `Numbeo City Match — Cost of Living` |
+| `drugwatch` | `Drug Recall Alerts — Drugwatch` |
+| `photopea` | `Photo Editor for Photopea Files` |
+| `iloveimg` | `Image Toolkit for iLoveIMG` |
+| `cloudconvert` | `File Converter — CloudConvert` |
+| `carrd` | `Carrd Stats — Site Analytics` |
+
+**Naming rules:**
+
+- ✅ Brand keyword must appear in the title — this carries the heaviest algorithmic weight
+- ✅ Add a utility/action word before it (Generator, Editor, Tracker, Converter, Alerts)
+- ✅ Keep total title under 30 characters for full mobile display
+- ✅ Use a dash ( — ) to cleanly separate utility name from brand keyword
+- ❌ Never copy the exact trademarked logo — create a visually similar but distinct icon
+- ❌ Never keyword stuff — one clean, natural inclusion in the title is enough
+
+---
+
+## STEP 7 — CTR Strategy: Icon & Color
+
+The icon is your thumbnail in search results. Match the brand's visual language closely enough to trigger familiarity — without copying their actual logo.
+
+## 3. SCORING AN IDEA :
+
+*Run this scoring check for every new App Gap candidate. Score out of 100.*
+
+`KEYWORD:  [brand name + "app"]
+
+CHECK                                               POINTS
+─────────────────────────────────────────────────────────
+No official brand app exists on either store?   → +25 pts  (YES = continue / NO = disqualify)
+Keyword NOT in top competitor's app title?      → +20 pts
+Keyword NOT in top competitor's description?    → +20 pts
+Top competitor has under 500 reviews?           → +20 pts
+Top competitor rated under 3.5 stars
+  OR last update was 6+ months ago?             → +15 pts
+─────────────────────────────────────────────────────────
+TOTAL SCORE
+
+90–100 pts  →  🟢 INSTANT WIN    Build this week
+70–89 pts   →  🟢 STRONG         Build with confidence
+50–69 pts   →  🟡 MODERATE       Run a 30-day review push after launch
+30–49 pts   →  🟠 HARD           Needs paid Apple Search Ads from day one
+0–29 pts    →  🔴 SKIP           Too competitive for organic ranking`
+
+# 4. QUICK REFERENCE — THE 5-MINUTE KEYWORD CHECK
+
+*Run this before investing any time in a new app idea.*
+
+`STEP 1 — Search "[brand] app" on App Store + Play Store
+         → Official app exists?  YES = stop. NO = continue.
+
+STEP 2 — Check KD on ASOTools
+         → KD under 40?  YES = continue. NO = proceed with caution.
+
+STEP 3 — Check top competitor review count
+         → Under 500 reviews?  YES = continue. NO = expect 3–6 months to rank.
+
+STEP 4 — Check if keyword is in competitor title
+         → NOT in title?  YES = you rank #1 by simply including it. Continue.
+
+STEP 5 — Score on Winnability Scorecard
+         → Score 70+?  YES = BUILD IT.`
