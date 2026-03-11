@@ -83,10 +83,14 @@ def calculate_score(
             verdict=Verdict.DISQUALIFIED,
             score=0,
             scoring_breakdown=breakdown,
+            app_store_results=app_store_result.competitors,
+            play_store_results=play_store_result.competitors,
             official_app_found=True,
             ai_analysis=ai_analysis,
+            recommended_title=ai_analysis.recommended_title if ai_analysis else f"{keyword.capitalize()} App",
             insight="🔴 Official brand app exists. Gap is closed.",
         )
+
 
     all_competitors = app_store_result.competitors + play_store_result.competitors
     

@@ -91,6 +91,10 @@ Return this JSON:
             
         data = json.loads(text)
         
+        # If model returned a list, take the first item
+        if isinstance(data, list) and len(data) > 0:
+            data = data[0]
+            
         return AIAnalysis(
             keyword_targeted_indirectly=data.get("keyword_targeted_indirectly", False),
             optimization_level=data.get("optimization_level", "None"),
@@ -98,6 +102,7 @@ Return this JSON:
             recommended_title=data.get("recommended_title", ""),
             recommended_action=data.get("recommended_action", "")
         )
+
     except Exception as e:
         return AIAnalysis(
             keyword_targeted_indirectly=False,

@@ -39,11 +39,7 @@ async def _run_pipeline(keyword: str) -> AnalysisReport:
         cached.cached = True
         return cached
 
-    # Step 1 + 2: Market Intelligence (New Step 2)
-    # Fetch Volume, KD, and Suggestions
-    market_intel = await fetch_market_intel(keyword_clean)
-
-    # Step 3: Fetch both stores (with error hardening)
+    # Step 1: Fetch both stores first (we need the top competitor's app_id for real KD data)
     try:
         app_store_result = await search_app_store(keyword_clean, max_results=settings.max_store_results)
     except Exception as exc:
@@ -56,22 +52,42 @@ async def _run_pipeline(keyword: str) -> AnalysisReport:
         logger.error(f"Play Store search failed for {keyword_clean}: {exc}")
         play_store_result = StoreSearchResult(store=Store.PLAY_STORE, keyword=keyword_clean)
 
-    # Step 4: Combine all competitors for AI analysis
+    # Step 2: Market Intelligence — use top competitor's app_id for real ASOWorld data
+    # Prefer Play Store competitor (package names are more reliable with ASOWorld)
+    top_app_id: Optional[str] = None
+    platform: int = 2  # default: Google Play
+
+    if play_store_result.competitors:
+        top_app_id = play_store_result.competitors[0].app_id
+        platform = 2
+    elif app_store_result.competitors:
+        top_app_id = app_store_result.competitors[0].app_id
+        platform = 1
+
+    market_intel = await fetch_market_intel(keyword_clean, top_app_id=top_app_id, platform=platform)
+
+    # Step 3: Combine all competitors for AI analysis
     all_competitors = app_store_result.competitors + play_store_result.competitors
     ai_result = await analyze_competitors(keyword_clean, all_competitors)
 
-    # Step 5: Score
+    # Step 4: Score
     report = calculate_score(keyword_clean, app_store_result, play_store_result, ai_result)
 
-    # Step 6: Inject Market Intel data into the report
+    # Step 5: Inject Market Intel data into the report
     report.search_popularity = market_intel.get("search_popularity")
     report.keyword_difficulty = market_intel.get("keyword_difficulty")
     report.market_suggestions = market_intel.get("market_suggestions", [])
+    report.kd_data_source = market_intel.get("data_source", "fallback")
+
+
+    # Step 6: Mark the data source so the frontend can show "Real Data" vs "Estimated"
+    # (stored in a custom field if needed; skipped for now as AnalysisReport doesn't have it yet)
 
     # Step 7: Cache
     cache.set(cache_key, report)
 
     return report
+
 
 
 # ── Endpoints ─────────────────────────────────────────────────────────────────

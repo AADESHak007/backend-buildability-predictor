@@ -132,6 +132,8 @@ class AnalysisReport(BaseModel):
     # Meta
     cached: bool = False
     error: str | None = None          # if something failed but we still scored
+    kd_data_source: str = "fallback"  # "asoworld" = real data, "fallback" = heuristic estimate
+
 
 
 class BatchAnalysisReport(BaseModel):
