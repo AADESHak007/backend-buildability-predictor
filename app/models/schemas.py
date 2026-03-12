@@ -116,6 +116,7 @@ class AnalysisReport(BaseModel):
     search_popularity: int | None = None     # 5-100 score
     keyword_difficulty: int | None = None    # 0-100 score
     market_suggestions: list[str] = []       # Autocomplete data
+    downloads_estimate: dict | None = None   # Daily downloads estimate dict
 
     # Store data
     app_store_results: list[CompetitorApp] = []

@@ -9,6 +9,7 @@ from app.models.schemas import (
     Verdict,
     Store
 )
+from app.services.respect_math import RespectMathEstimator
 
 
 # ── Constants (SOP thresholds) ───────────────────────────────
@@ -67,12 +68,18 @@ def calculate_score(
     """
     Runs the full SOP scorecard against collected data.
     """
+    all_competitors = app_store_result.competitors + play_store_result.competitors
     official_found = app_store_result.official_app_found or play_store_result.official_app_found
     breakdown = ScoringBreakdown()
     
     # Track "Perfect Vacuum" Signal (SOP Step 1)
     total_found = app_store_result.total_results + play_store_result.total_results
     is_perfect_vacuum = (total_found == 0)
+    
+    # Calculate RespectASO mathematical signals
+    math_popularity = RespectMathEstimator.estimate_popularity(all_competitors, keyword)
+    math_difficulty = RespectMathEstimator.calculate_difficulty(all_competitors, keyword)
+    math_downloads = RespectMathEstimator.estimate_downloads(math_popularity)
 
     # 1. No official app (+25)
     if not official_found:
@@ -87,13 +94,14 @@ def calculate_score(
             play_store_results=play_store_result.competitors,
             official_app_found=True,
             ai_analysis=ai_analysis,
+            search_popularity=math_popularity,
+            keyword_difficulty=math_difficulty,
+            downloads_estimate=math_downloads,
+            kd_data_source="respect_math",
             recommended_title=ai_analysis.recommended_title if ai_analysis else f"{keyword.capitalize()} App",
             insight="🔴 Official brand app exists. Gap is closed.",
         )
 
-
-    all_competitors = app_store_result.competitors + play_store_result.competitors
-    
     if is_perfect_vacuum:
         # SOP Step 1: 0 results = perfect vacuum
         breakdown.no_official_app = 25
@@ -158,6 +166,10 @@ def calculate_score(
         play_store_results=play_store_result.competitors,
         official_app_found=official_found,
         ai_analysis=ai_analysis,
+        search_popularity=math_popularity,
+        keyword_difficulty=math_difficulty,
+        downloads_estimate=math_downloads,
+        kd_data_source="respect_math",
         recommended_title=ai_analysis.recommended_title if ai_analysis else "",
         insight=insight,
         error=app_store_result.error or play_store_result.error
@@ -178,6 +190,19 @@ def format_as_markdown(report: AnalysisReport) -> str:
     
     md = f"# ASO Report: {report.keyword}\n"
     md += f"**Verdict:** {emoji} {report.verdict}  |  **Score:** {report.score}/100\n\n"
+    
+    if report.search_popularity is not None:
+        md += f"**Search Popularity (est):** {report.search_popularity}/100\n"
+        md += f"**Keyword Difficulty (est):** {report.keyword_difficulty}/100\n\n"
+
+    if report.downloads_estimate:
+        md += "## Estimated Daily Downloads (per position)\n"
+        md += f"**Total Daily Searches (est):** {report.downloads_estimate.get('daily_searches')}\n\n"
+        md += "| Position | TTR (%) | Downloads |\n"
+        md += "| :--- | :--- | :--- |\n"
+        for pos in report.downloads_estimate.get("positions", [])[:10]:
+            md += f"| #{pos['pos']} | {pos['ttr']}% | {pos['downloads_low']} - {pos['downloads_high']} |\n"
+        md += "\n"
     
     md += "## Scoring Breakdown\n"
     md += "| Signal | Points |\n"
